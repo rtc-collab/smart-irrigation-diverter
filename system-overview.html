@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Overview · Irrigation Diverter Monitor</title>
+  <meta name="description" content="Schematic, signal and water flow, and the function of each part of the diverter monitoring system.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="system-overview">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Irrigation<span>Diverter</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span data-icon="menu"></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="system-overview.html">System Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="container">
+      <header class="page-head">
+        <h1>System Overview</h1>
+        <p class="lead">Two water-level points feed one controller. The controller sets a two-position diverter that sends water either to the rice field or to the bypass.</p>
+      </header>
+
+      <section class="card schematic-card section-block" aria-labelledby="schematic">
+        <h2 id="schematic" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Schematic diagram</h2>
+        <div class="schematic">
+          <svg viewBox="0 0 960 500" role="img" aria-labelledby="schematic-title schematic-desc">
+            <title id="schematic-title">Diverter schematic</title>
+            <desc id="schematic-desc">Inlet channel feeds a diverter. Position A leads to the rice field with sensor H2. Position B leads to a bypass. ESP32 connects to H1, H2 and the limit switch. An actuator moves the plate.</desc>
+            <defs>
+              <marker id="arrowWater" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cfc5b0"/></marker>
+            </defs>
+            <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+              <path d="M30 230 H330" stroke="#cfc5b0" stroke-width="40" opacity="0.3"/>
+              <path d="M120 230 H200" stroke="#cfc5b0" stroke-width="3" marker-end="url(#arrowWater)"/>
+              <text x="40" y="200" fill="#cfc8bc" font-size="14">Inlet flow</text>
+
+              <path d="M330 230 L520 130 L800 130" stroke="#8fae84" stroke-width="34" fill="none" stroke-linejoin="round" opacity="0.3"/>
+              <path d="M600 130 H680" stroke="#8fae84" stroke-width="3" marker-end="url(#arrowWater)"/>
+              <rect x="800" y="90" width="120" height="80" rx="8" fill="#1a1c1f" stroke="#8fae84"/>
+              <text x="860" y="158" text-anchor="middle" fill="#ede7dc" font-size="13">Rice field</text>
+              <text x="640" y="100" text-anchor="middle" fill="#8fae84" font-size="13">Position A</text>
+              <circle cx="860" cy="128" r="14" fill="#8fae84"/>
+              <text x="860" y="132.5" text-anchor="middle" fill="#121315" font-size="12" font-weight="700">H2</text>
+
+              <path d="M330 230 L520 330 L800 330" stroke="#cfc5b0" stroke-width="34" fill="none" stroke-linejoin="round" opacity="0.5"/>
+              <path d="M600 330 H680" stroke="#cfc5b0" stroke-width="3" marker-end="url(#arrowWater)"/>
+              <rect x="800" y="380" width="120" height="50" rx="8" fill="#1a1c1f" stroke="#a0826d"/>
+              <text x="860" y="410" text-anchor="middle" fill="#ede7dc" font-size="14">Bypass</text>
+              <text x="860" y="450" text-anchor="middle" fill="#a0826d" font-size="13">Position B</text>
+
+              <line x1="330" y1="230" x2="412" y2="158" stroke="#e0b25a" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="330" cy="230" r="9" fill="#ede7dc"/>
+              <text x="342" y="268" fill="#cfc8bc" font-size="12">Pivot</text>
+              <text x="448" y="118" fill="#e0b25a" font-size="12">Plate (A shown)</text>
+
+              <rect x="190" y="300" width="110" height="46" rx="6" fill="#25282d" stroke="#a39c91"/>
+              <text x="245" y="328" text-anchor="middle" fill="#ede7dc" font-size="12">Actuator</text>
+              <line x1="300" y1="300" x2="330" y2="239" stroke="#a39c91" stroke-width="4"/>
+
+              <rect x="400" y="146" width="12" height="20" rx="2" fill="#e0b25a"/>
+              <text x="392" y="161" text-anchor="end" fill="#cfc8bc" font-size="12">LS A</text>
+              <rect x="300" y="306" width="12" height="20" rx="2" fill="#e0b25a"/>
+              <text x="322" y="322" fill="#cfc8bc" font-size="12">LS B</text>
+
+              <circle cx="110" cy="230" r="14" fill="#cfc5b0"/>
+              <text x="110" y="290" text-anchor="middle" fill="#ede7dc" font-size="14">H1</text>
+              <text x="110" y="308" text-anchor="middle" fill="#a39c91" font-size="11">Inlet sensor</text>
+
+              <rect x="380" y="20" width="150" height="46" rx="8" fill="#25282d" stroke="#e0b25a"/>
+              <text x="455" y="48" text-anchor="middle" fill="#ede7dc" font-size="15">ESP32</text>
+
+              <g fill="none" stroke="#e0b25a" stroke-width="2" stroke-dasharray="6 5">
+                <path d="M110 216 V58 H380"/>
+                <path d="M860 116 V43 H530"/>
+                <path d="M418 156 V66"/>
+              </g>
+              <text x="180" y="50" fill="#e0b25a" font-size="12">H1 signal</text>
+              <text x="700" y="36" fill="#e0b25a" font-size="12">H2 signal</text>
+
+              <g font-size="13" fill="#cfc8bc">
+                <line x1="40" y1="478" x2="80" y2="478" stroke="#cfc5b0" stroke-width="10" opacity="0.5"/>
+                <text x="90" y="482">Water flow</text>
+                <line x1="220" y1="478" x2="260" y2="478" stroke="#e0b25a" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="270" y="482">Electronic signal</text>
+                <line x1="420" y1="478" x2="460" y2="478" stroke="#a39c91" stroke-width="4"/>
+                <text x="470" y="482">Mechanical link</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="note">Schematic, not to scale. Plate is drawn in Position A. Limit switch wiring to the ESP32 is simplified here.</p>
+      </section>
+
+      <section class="stack-lg" aria-labelledby="flows">
+        <h2 id="flows">Information and water flow</h2>
+        <div class="card">
+          <p class="label">Signal path (electronic)</p>
+          <ol class="flow">
+            <li><span class="step step-signal">H1 &amp; H2 readings</span><span class="arrow">→</span></li>
+            <li><span class="step step-signal">ESP32 control logic</span><span class="arrow">→</span></li>
+            <li><span class="step step-signal">Motor driver</span><span class="arrow">→</span></li>
+            <li><span class="step step-signal">Actuator moves plate</span><span class="arrow">→</span></li>
+            <li><span class="step step-signal">Limit switch confirms</span><span class="arrow">→</span></li>
+            <li><span class="step step-signal">MicroSD log &amp; telemetry</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <p class="label">Water path (hydraulic)</p>
+          <ol class="flow">
+            <li><span class="step step-water">Inlet channel</span><span class="arrow">→</span></li>
+            <li><span class="step step-water">H1 measures level</span><span class="arrow">→</span></li>
+            <li><span class="step step-water">Diverter plate</span><span class="arrow">→</span></li>
+            <li><span class="step step-water">Position A: rice field, H2 measures</span><span class="arrow">→</span></li>
+            <li><span class="step step-water">or Position B: bypass</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="stack-lg" aria-labelledby="parts">
+        <h2 id="parts">What each part does</h2>
+        <ul class="grid g-3">
+          <li class="card"><span class="icon-card" data-icon="droplets"></span><h3 style="margin:12px 0 8px">Inlet channel</h3><p class="text-sm muted">Main supply that carries water toward the field. Flow runs left to right.</p></li>
+          <li class="card"><span class="icon-card" data-icon="gauge"></span><h3 style="margin:12px 0 8px">Sensor H1</h3><p class="text-sm muted">Ultrasonic sensor above the inlet. Measures the water level available before the branch.</p></li>
+          <li class="card"><span class="icon-card" data-icon="cpu"></span><h3 style="margin:12px 0 8px">ESP32</h3><p class="text-sm muted">Main controller. Reads H1 and H2, applies control rules K1–K5 locally, and logs all events.</p></li>
+          <li class="card"><span class="icon-card" data-icon="gitbranch"></span><h3 style="margin:12px 0 8px">Diverter gate</h3><p class="text-sm muted">Pivoting plate at the branch point. It sends flow to Position A or Position B.</p></li>
+          <li class="card"><span class="icon-card" data-icon="droplets"></span><h3 style="margin:12px 0 8px">Position A · rice field</h3><p class="text-sm muted">Upper branch. Water enters the rice field when the plate is in this position.</p></li>
+          <li class="card"><span class="icon-card" data-icon="droplets"></span><h3 style="margin:12px 0 8px">Position B · bypass</h3><p class="text-sm muted">Lower branch. Water is routed past the field when the field is full or inlet supply is low.</p></li>
+          <li class="card"><span class="icon-card" data-icon="gauge"></span><h3 style="margin:12px 0 8px">Sensor H2</h3><p class="text-sm muted">Ultrasonic sensor in the rice field. Measures standing water depth at a representative point.</p></li>
+          <li class="card"><span class="icon-card" data-icon="cog"></span><h3 style="margin:12px 0 8px">Actuator</h3><p class="text-sm muted">DC gearbox motor or linear actuator. Moves the plate through a mechanical link.</p></li>
+          <li class="card"><span class="icon-card" data-icon="toggle"></span><h3 style="margin:12px 0 8px">Limit switches</h3><p class="text-sm muted">Confirm the actual plate position at end A and end B. Without confirmation, the controller raises a fault.</p></li>
+        </ul>
+        <p class="text-sm muted" style="display:flex;flex-wrap:wrap;gap:16px"><span>RTC time stamps</span><span>MicroSD local storage</span><span>LoRa or GSM/4G telemetry</span></p>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Maysahra Ramadani</strong> · NRP 2036241032</p>
+    <p><strong>Valerian Yassar Aghazy</strong> · NRP 2036241034</p>
+    <p class="foot-meta">Rekayasa Teknologi Cerdas (VH231904) · D4 Teknologi Rekayasa Konstruksi Bangunan Air · Departemen Teknik Infrastruktur Sipil, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember, Surabaya 2026</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

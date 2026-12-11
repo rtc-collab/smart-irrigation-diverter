@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Irrigation Diverter Monitor</title>
+  <meta name="description" content="About the irrigation diverter project: background, system concept, objectives, expected benefits and team.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="about">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Irrigation<span>Diverter</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span data-icon="menu"></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="system-overview.html">System Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="container">
+      <header class="page-head">
+        <h1>About the Project</h1>
+        <p class="lead">Design and construction of an automatic irrigation water diverter gate based on ESP32, with two water-level monitoring points and a diverter mechanism.</p>
+        <p class="text-sm muted" style="margin-top:12px">Course: Rekayasa Teknologi Cerdas (VH231904), ITS Surabaya, 2026.</p>
+      </header>
+
+      <section class="about-two" aria-labelledby="background">
+        <div>
+          <h2 id="background">Background</h2>
+          <p>Water on rice fields needs to be distributed according to what the canal can supply and what the crop needs. Checking water levels by hand makes regular monitoring hard, especially when the inlet and the field must be inspected separately.</p>
+          <p>This project uses an ESP32 to read two ultrasonic sensors, time-stamp the data, store it locally and send it to a dashboard. The main new element is a diverter gate. Unlike a simple sluice gate, it chooses between two outlets: the field or a bypass.</p>
+        </div>
+        <div>
+          <h2>System concept</h2>
+          <p><strong>H1</strong> is in the inlet channel and shows how much water is available before the branch. <strong>H2</strong> is in the rice field and shows standing water depth. The controller compares both with adjustable thresholds to decide the diverter position.</p>
+          <p>Scope: one field, one inlet and one bypass. The system measures water level, not flow rate or volume. Control runs locally on the ESP32; the dashboard only monitors.</p>
+        </div>
+      </section>
+
+      <section class="stack-lg" aria-labelledby="objectives">
+        <h2 id="objectives">Objectives</h2>
+        <ol class="grid g-2 numbered">
+          <li class="card"><span class="mono">A</span><span>Build a prototype that monitors water level at two measuring points.</span></li>
+          <li class="card"><span class="mono">B</span><span>Develop an automatic diverter that routes flow to the rice field or the bypass.</span></li>
+          <li class="card"><span class="mono">C</span><span>Integrate the ESP32, sensors, actuator, clock, data storage and communication.</span></li>
+          <li class="card"><span class="mono">D</span><span>Apply automatic control with adjustable thresholds and a check of the actual gate position.</span></li>
+          <li class="card"><span class="mono">E</span><span>Calibrate and test the system to assess measurement accuracy and operating reliability.</span></li>
+        </ol>
+      </section>
+
+      <section class="stack-lg" aria-labelledby="benefits">
+        <h2 id="benefits">Expected benefits</h2>
+        <ul class="grid g-2 bullets">
+          <li class="card text-sm" style="color:#cfc8bc">More consistent water distribution to one rice field.</li>
+          <li class="card text-sm" style="color:#cfc8bc">Less need to inspect and operate the gate on site all the time.</li>
+          <li class="card text-sm" style="color:#cfc8bc">A record of water level changes and gate operation history.</li>
+          <li class="card text-sm" style="color:#cfc8bc">A prototype for instrumentation, control and IoT on an irrigation network.</li>
+        </ul>
+      </section>
+
+      <section class="stack-lg" aria-labelledby="team">
+        <h2 id="team">Project team</h2>
+        <ul class="grid g-2" id="team-root"></ul>
+        <div class="card text-sm" style="color:#cfc8bc;line-height:1.7">
+          <p>Dosen Pengampu and Dosen Asistensi: Rizki Robbi Rahman Alam, S.T., M.T. (NIP 199605302024061002)</p>
+          <p style="margin-top:8px">Program Studi D4 Teknologi Rekayasa Konstruksi Bangunan Air · Departemen Teknik Infrastruktur Sipil · Fakultas Vokasi · Institut Teknologi Sepuluh Nopember · Surabaya 2026</p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Maysahra Ramadani</strong> · NRP 2036241032</p>
+    <p><strong>Valerian Yassar Aghazy</strong> · NRP 2036241034</p>
+    <p class="foot-meta">Rekayasa Teknologi Cerdas (VH231904) · D4 Teknologi Rekayasa Konstruksi Bangunan Air · Departemen Teknik Infrastruktur Sipil, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember, Surabaya 2026</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Irrigation Diverter Monitor</title>
+  <meta name="description" content="Live monitoring dashboard in DEMO MODE: H1, H2, diverter position, control logic K1–K5, thresholds, fault simulation and activity log.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Irrigation<span>Diverter</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span data-icon="menu"></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="system-overview.html">System Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="container dash-wrap">
+      <div class="dash-head">
+        <div>
+          <h1>Live Dashboard</h1>
+          <p>Diverter status, water levels and control decisions. Values are simulated, not read from the field.</p>
+        </div>
+        <div class="btn-group">
+          <span class="badge badge-warn"><i></i>DEMO MODE · simulated data</span>
+          <button type="button" class="btn" id="pause-btn" data-action="pause">Pause simulation</button>
+        </div>
+      </div>
+
+      <div id="fault-slot"></div>
+
+      <div class="grid g-3">
+        <div class="card">
+          <p class="label">H1 · Inlet channel</p>
+          <p class="value" id="h1-value">--</p>
+          <div class="card-status" id="h1-status"></div>
+        </div>
+        <div class="card">
+          <p class="label">H2 · Rice field</p>
+          <p class="value" id="h2-value">--</p>
+          <div class="card-status" id="h2-status"></div>
+        </div>
+        <div class="card">
+          <p class="label">Diverter</p>
+          <div class="pos-tiles">
+            <div class="pos-tile" id="pos-A"><p class="pos-id">A</p><p>Irrigation</p><p class="pos-note"></p></div>
+            <div class="pos-tile" id="pos-B"><p class="pos-id">B</p><p>Bypass</p><p class="pos-note"></p></div>
+          </div>
+          <p class="caption" id="command-text"></p>
+        </div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <div class="card-head">
+            <p class="label">Water level history</p>
+            <p class="caption" id="history-meta" style="margin:0"></p>
+          </div>
+          <div class="chart-wrap">
+            <svg id="chart" role="img" aria-label="Line chart of H1 inlet and H2 rice field water levels over time"></svg>
+          </div>
+        </div>
+        <div class="card">
+          <p class="label">System status</p>
+          <ul class="system-list" id="system-status"></ul>
+          <p class="decision" id="decision"></p>
+        </div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <p class="label">Automated control logic</p>
+          <ul class="rules" id="rules"></ul>
+        </div>
+        <div class="card">
+          <p class="label">Thresholds</p>
+          <p class="caption" id="thr-current" style="margin-top:8px"></p>
+          <form class="thr-form" id="threshold-form" novalidate>
+            <label>H1 Min (cm)<input id="h1min" type="number" min="0" step="0.1" placeholder="new value"></label>
+            <label>HMin (cm)<input id="hmin" type="number" min="0" step="0.1" placeholder="new value"></label>
+            <label>HMax (cm)<input id="hmax" type="number" min="0" step="0.1" placeholder="new value"></label>
+            <p class="form-error" id="thr-error" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block">Apply thresholds</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="fault-sim">
+          <div>
+            <p class="label">Fault simulation (demo only)</p>
+            <p class="caption" style="margin-top:4px">Triggers the K5 fault path to test alarm logic. Nothing is sent to hardware.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-alarm" data-action="inject-sensor">Simulate invalid sensor</button>
+            <button type="button" class="btn btn-alarm" data-action="inject-stuck">Simulate unconfirmed position</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="label">Activity log</p>
+        <p class="caption" style="margin-top:4px">Newest first. Times use the browser clock. Entries describe simulated events.</p>
+        <ul class="log" id="log"></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Maysahra Ramadani</strong> · NRP 2036241032</p>
+    <p><strong>Valerian Yassar Aghazy</strong> · NRP 2036241034</p>
+    <p class="foot-meta">Rekayasa Teknologi Cerdas (VH231904) · D4 Teknologi Rekayasa Konstruksi Bangunan Air · Departemen Teknik Infrastruktur Sipil, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember, Surabaya 2026</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

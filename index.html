@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Irrigation Diverter Monitor</title>
+  <meta name="description" content="Automatic irrigation diverter gate with two-point water level monitoring.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a class="brand" href="index.html">Irrigation<span>Diverter</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span data-icon="menu"></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="system-overview.html">System Overview</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="components.html">Components</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="container hero">
+      <div>
+        <p class="eyebrow">Smart Irrigation &amp; Water Management</p>
+        <h1>Automatic irrigation diverter gate with two-point water monitoring</h1>
+        <p class="lead">An ESP32 reads the inlet water level and the rice field depth, then steers flow into the field or into a bypass. Operation stays local; the dashboard only monitors.</p>
+        <div class="btn-group" style="margin-top:32px">
+          <a class="btn" href="system-overview.html">Explore System</a>
+          <a class="btn btn-primary" href="dashboard.html">Open Dashboard <span data-icon="arrow" style="width:18px;height:18px"></span></a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 480 300" role="img" aria-label="Diverter gate diagram: inlet channel, H1 sensor, diverter plate, rice field branch with H2, and bypass branch" font-family="ui-monospace, Menlo, Consolas, monospace">
+        <rect x="0" y="0" width="480" height="300" rx="16" fill="#1a1c1f" stroke="#ffffff1a"/>
+        <path d="M20 150 H190" stroke="#cfc5b0" stroke-width="26" stroke-linecap="round" opacity="0.35"/>
+        <path d="M190 150 L330 70 L440 70" stroke="#8fae84" stroke-width="22" fill="none" stroke-linejoin="round" opacity="0.35"/>
+        <path d="M190 150 L330 230 L440 230" stroke="#a0826d" stroke-width="22" fill="none" stroke-linejoin="round" opacity="0.5"/>
+        <line x1="190" y1="150" x2="262" y2="88" stroke="#e0b25a" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="190" cy="150" r="7" fill="#ede7dc"/>
+        <circle cx="90" cy="150" r="14" fill="#cfc5b0"/>
+        <line x1="90" y1="110" x2="90" y2="136" stroke="#cfc5b0" stroke-dasharray="3 4"/>
+        <text x="90" y="98" text-anchor="middle" fill="#ede7dc" font-size="13">H1</text>
+        <circle cx="400" cy="70" r="12" fill="#8fae84"/>
+        <text x="400" y="50" text-anchor="middle" fill="#ede7dc" font-size="13">H2</text>
+        <text x="330" y="40" fill="#a39c91" font-size="12">Rice field · Position A</text>
+        <text x="330" y="265" fill="#a39c91" font-size="12">Bypass · Position B</text>
+        <text x="40" y="200" fill="#a39c91" font-size="12">Inlet</text>
+        <rect x="150" y="18" width="90" height="36" rx="8" fill="#25282d" stroke="#cfc5b0"/>
+        <text x="195" y="41" text-anchor="middle" fill="#ede7dc" font-size="13">ESP32</text>
+        <line x1="195" y1="54" x2="195" y2="138" stroke="#cfc5b0" stroke-dasharray="4 4"/>
+      </svg>
+    </section>
+
+    <section class="container" id="system" aria-labelledby="overview-heading" style="padding-bottom:40px">
+      <h2 id="overview-heading">How the system works</h2>
+      <p class="muted" style="margin-top:8px;max-width:42rem">Water flows from the inlet through a diverter. Two sensors decide which branch it takes.</p>
+      <ul class="grid g-4 how-grid" style="margin-top:32px">
+        <li class="card"><span class="icon-card" data-icon="droplets"></span><h3>Inlet channel</h3><p>Sensor H1 reads the water level available before the diverter branch.</p></li>
+        <li class="card"><span class="icon-card" data-icon="cpu"></span><h3>ESP32 controller</h3><p>Runs the control logic locally, independent of the dashboard.</p></li>
+        <li class="card"><span class="icon-card" data-icon="gitbranch"></span><h3>Diverter gate</h3><p>A pivot plate sends flow to Position A (rice field) or B (bypass).</p></li>
+        <li class="card"><span class="icon-card" data-icon="gauge"></span><h3>Field sensor H2</h3><p>Reads standing water depth in the rice field to decide if it needs more.</p></li>
+      </ul>
+      <p class="muted text-sm" style="margin-top:24px">Control rules, thresholds, and the live simulation are on the <a href="dashboard.html" style="color:var(--accent)">dashboard</a>. Parts are on the <a href="components.html" style="color:var(--accent)">components</a> page.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Maysahra Ramadani</strong> · NRP 2036241032</p>
+    <p><strong>Valerian Yassar Aghazy</strong> · NRP 2036241034</p>
+    <p class="foot-meta">Rekayasa Teknologi Cerdas (VH231904) · D4 Teknologi Rekayasa Konstruksi Bangunan Air · Departemen Teknik Infrastruktur Sipil, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember, Surabaya 2026</p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
